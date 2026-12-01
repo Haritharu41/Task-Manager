@@ -2,11 +2,13 @@ package main
 
 import (
 	"database/sql"
-	"fmt"
 	"log"
+	"net/http"
 	"os"
 	"strconv"
 
+	"github.com/go-chi/chi/v5"
+	"github.com/go-chi/chi/v5/middleware"
 	go_ora "github.com/sijms/go-ora/v2"
 )
 
@@ -48,13 +50,14 @@ func main() {
 	}
 	defer db.Close()
 
-	// test query against both tables
-	var tasks, subtasks int
-	if err := db.QueryRow("SELECT COUNT(*) FROM tasks").Scan(&tasks); err != nil {
-		log.Fatal(err)
-	}
-	if err := db.QueryRow("SELECT COUNT(*) FROM subtasks").Scan(&subtasks); err != nil {
-		log.Fatal(err)
-	}
-	fmt.Println("connected. tasks:", tasks, "subtasks:", subtasks)
+	r := chi.NewRouter()        // like routes/web.php
+	r.Use(middleware.Logger)    // logs every request
+	r.Use(middleware.Recoverer) // a panic becomes a 500 instead of stopping the server
+
+	r.Get("/db/tasks", listTasks(db))
+	r.Post("/db/tasks", createTask(db))
+	r.Get("/db/tasks/{id}", getTask(db))
+
+	log.Println("Go service on :8081")
+	log.Fatal(http.ListenAndServe(":8081", r))
 }
