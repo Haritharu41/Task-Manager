@@ -1,0 +1,15 @@
+<div class="task" (click)="onClick()">
+  <div class="task-header">
+    <h3>{{ task.title }}</h3>
+    <span class="badge" [ngClass]="'badge-' + task.status">{{ statusLabels[task.status] }}</span>
+  </div>
+
+  <p class="description" *ngIf="task.description">{{ task.description }}</p>
+  <p class="assignee">Assignee: {{ task.assignee || 'unassigned' }}</p>
+
+  <ul class="subtasks" *ngIf="task.subtasks.length > 0">
+    <li *ngFor="let subtask of task.subtasks" [class.done]="subtask.isDone">
+      {{ subtask.isDone ? '[x]' : '[ ]' }} {{ subtask.title }}
+    </li>
+  </ul>
+</div>

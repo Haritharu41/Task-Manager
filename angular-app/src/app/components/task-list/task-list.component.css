@@ -1,0 +1,3 @@
+.error { background: #fde0e0; padding: 12px; border-radius: 6px; margin-bottom: 12px; }
+.error button { margin-left: 12px; }
+.selected { font-weight: bold; color: #2c3e50; }

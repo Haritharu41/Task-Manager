@@ -1,0 +1,18 @@
+<h2>Tasks</h2>
+
+<p *ngIf="loading">Loading...</p>
+
+<div class="error" *ngIf="errorMessage">
+  {{ errorMessage }}
+  <button (click)="loadTasks()">Try again</button>
+</div>
+
+<p *ngIf="!loading && !errorMessage && tasks.length === 0">No tasks yet.</p>
+
+<p class="selected" *ngIf="selectedTask">Selected: {{ selectedTask.title }}</p>
+
+<app-task-item
+  *ngFor="let task of tasks; trackBy: trackById"
+  [task]="task"
+  (selected)="onTaskSelected($event)">
+</app-task-item>
