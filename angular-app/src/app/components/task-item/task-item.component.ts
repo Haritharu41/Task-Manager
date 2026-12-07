@@ -16,4 +16,8 @@ export class TaskItemComponent {
   onClick(): void {
     this.selected.emit(this.task);
   }
+
+  get doneCount(): number {
+  return this.task.subtasks.filter(s => s.isDone).length;
+}
 }

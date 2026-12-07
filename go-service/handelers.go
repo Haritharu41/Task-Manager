@@ -49,25 +49,27 @@ func getSubtasks(db *sql.DB, taskID int) []Subtask {
 // GET /db/tasks
 func listTasks(db *sql.DB) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
-		rows, err := db.Query(`SELECT id, title, COALESCE(description,''), status, COALESCE(assignee,'')
-		                       FROM tasks ORDER BY id`)
-		if err != nil {
-			writeError(w, http.StatusInternalServerError, err.Error())
-			return
-		}
-		defer rows.Close()
+		rows, err := db.Query(`SELECT id, title, description, status, assignee
+                       FROM tasks ORDER BY id`)
+if err != nil {
+	writeError(w, http.StatusInternalServerError, err.Error())
+	return
+}
+defer rows.Close()
 
-		tasks := []Task{}
-		for rows.Next() {
-			var t Task
-			if err := rows.Scan(&t.ID, &t.Title, &t.Description, &t.Status, &t.Assignee); err != nil {
-				writeError(w, http.StatusInternalServerError, err.Error())
-				return
-			}
-			tasks = append(tasks, t)
-		}
-		rows.Close()
-
+tasks := []Task{}
+for rows.Next() {
+	var t Task
+	var description, assignee sql.NullString // these two columns can be NULL
+	if err := rows.Scan(&t.ID, &t.Title, &description, &t.Status, &assignee); err != nil {
+		writeError(w, http.StatusInternalServerError, err.Error())
+		return
+	}
+	t.Description = description.String // "" when the database value is NULL
+	t.Assignee = assignee.String
+	tasks = append(tasks, t)
+}
+rows.Close()
 		// simple version: one query per task for its subtasks
 		for i := range tasks {
 			tasks[i].Subtasks = getSubtasks(db, tasks[i].ID)
@@ -142,20 +144,83 @@ func getTask(db *sql.DB) http.HandlerFunc {
 			return
 		}
 
-		var t Task
-		err := db.QueryRow(`SELECT id, title, COALESCE(description,''), status, COALESCE(assignee,'')
-		                    FROM tasks WHERE id = :1`, id).
-			Scan(&t.ID, &t.Title, &t.Description, &t.Status, &t.Assignee)
-		if err == sql.ErrNoRows { // like findOrFail -> 404
-			writeError(w, http.StatusNotFound, "task not found")
+	var t Task
+var description, assignee sql.NullString
+err := db.QueryRow(`SELECT id, title, description, status, assignee
+                    FROM tasks WHERE id = :1`, id).
+	Scan(&t.ID, &t.Title, &description, &t.Status, &assignee)
+if err == sql.ErrNoRows {
+	writeError(w, http.StatusNotFound, "task not found")
+	return
+}
+if err != nil {
+	writeError(w, http.StatusInternalServerError, err.Error())
+	return
+}
+t.Description = description.String
+t.Assignee = assignee.String
+
+t.Subtasks = getSubtasks(db, t.ID)
+writeJSON(w, http.StatusOK, t)
+	}
+}
+
+// PUT /db/tasks/{id}
+func updateTask(db *sql.DB) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		id, ok := parseID(w, r)
+		if !ok {
 			return
 		}
+
+		var in Task
+		if err := json.NewDecoder(r.Body).Decode(&in); err != nil {
+			writeError(w, http.StatusBadRequest, "invalid JSON")
+			return
+		}
+		if in.Status == "" {
+			in.Status = "TODO"
+		}
+
+		tx, err := db.Begin()
 		if err != nil {
 			writeError(w, http.StatusInternalServerError, err.Error())
 			return
 		}
+		defer tx.Rollback()
 
-		t.Subtasks = getSubtasks(db, t.ID)
-		writeJSON(w, http.StatusOK, t)
+		res, err := tx.Exec(`UPDATE tasks SET title = :1, description = :2, status = :3, assignee = :4
+		                     WHERE id = :5`,
+			in.Title, in.Description, in.Status, in.Assignee, id)
+		if err != nil {
+			writeError(w, http.StatusInternalServerError, err.Error())
+			return
+		}
+		if n, _ := res.RowsAffected(); n == 0 {
+			writeError(w, http.StatusNotFound, "task not found")
+			return
+		}
+
+		// replace the subtasks: delete the old ones, insert the new ones
+		if _, err := tx.Exec(`DELETE FROM subtasks WHERE task_id = :1`, id); err != nil {
+			writeError(w, http.StatusInternalServerError, err.Error())
+			return
+		}
+		for _, s := range in.Subtasks {
+			_, err = tx.Exec(`INSERT INTO subtasks (task_id, title, is_done) VALUES (:1, :2, :3)`,
+				id, s.Title, boolToInt(s.IsDone))
+			if err != nil {
+				writeError(w, http.StatusInternalServerError, err.Error())
+				return
+			}
+		}
+
+		if err := tx.Commit(); err != nil {
+			writeError(w, http.StatusInternalServerError, err.Error())
+			return
+		}
+
+		in.ID = id
+		writeJSON(w, http.StatusOK, in)
 	}
 }

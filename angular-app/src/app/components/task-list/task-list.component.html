@@ -1,16 +1,18 @@
-<h2>Tasks</h2>
-<a class="new-task" routerLink="/tasks/new">+ New task</a>
+<div class="page-heading">
+  <h2>Tasks</h2>
+  <a class="new-task" routerLink="/tasks/new">New task</a>
+</div>
 
-<p *ngIf="loading">Loading...</p>
+<p class="loading" *ngIf="loading">Loading tasks…</p>
 
 <div class="error" *ngIf="errorMessage">
   {{ errorMessage }}
   <button (click)="loadTasks()">Try again</button>
 </div>
 
-<p *ngIf="!loading && !errorMessage && tasks.length === 0">No tasks yet.</p>
+<p class="empty-state" *ngIf="!loading && !errorMessage && tasks.length === 0">No tasks yet. Create one to get started.</p>
 
-<p class="selected" *ngIf="selectedTask">Selected: {{ selectedTask.title }}</p>
+<p class="selected" *ngIf="selectedTask">Selected: <strong>{{ selectedTask.title }}</strong></p>
 
 <app-task-item
   *ngFor="let task of tasks; trackBy: trackById"

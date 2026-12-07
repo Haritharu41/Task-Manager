@@ -8,9 +8,10 @@ import { AppComponent } from './app.component';
 import { TaskListComponent } from './components/task-list/task-list.component';
 import { TaskItemComponent } from './components/task-item/task-item.component';
 import { TaskFormComponent } from './components/task-form/task-form.component';
+import { TaskDetailsComponent } from './components/task-details/task-details.component';
 
 @NgModule({
-  declarations: [AppComponent, TaskListComponent, TaskItemComponent, TaskFormComponent],
+  declarations: [AppComponent, TaskListComponent, TaskItemComponent, TaskFormComponent, TaskDetailsComponent],
   imports: [BrowserModule, HttpClientModule, ReactiveFormsModule, AppRoutingModule],
   providers: [],
   bootstrap: [AppComponent]

@@ -57,6 +57,7 @@ func main() {
 	r.Get("/db/tasks", listTasks(db))
 	r.Post("/db/tasks", createTask(db))
 	r.Get("/db/tasks/{id}", getTask(db))
+	r.Put("/db/tasks/{id}", updateTask(db))
 
 	log.Println("Go service on :8081")
 	log.Fatal(http.ListenAndServe(":8081", r))

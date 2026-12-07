@@ -1,13 +1,69 @@
-.task { border: 1px solid #ddd; background: white; border-radius: 6px; padding: 12px 16px; margin-bottom: 12px; cursor: pointer; }
-.task:hover { background: #f3f6f9; }
-.task-header { display: flex; justify-content: space-between; align-items: center; }
-h3 { margin: 0; }
-.description, .assignee { margin: 6px 0; color: #555; }
-.badge { padding: 2px 10px; border-radius: 12px; font-size: 12px; }
-.badge-TODO { background: #e0e0e0; }
-.badge-IN_PROGRESS { background: #ffe9a8; }
-.badge-DONE { background: #c8f0c8; }
-.subtasks { margin: 8px 0 0; padding-left: 0; list-style: none; }
-.subtasks .done { text-decoration: line-through; color: #888; }
+:host { display: block; }
 
-.edit-link { color: #2c7be5; font-size: 14px; }
+.task {
+  position: relative;
+  margin-bottom: 12px;
+  padding: 18px 20px;
+  border: 1px solid #e4e7ec;
+  border-radius: 10px;
+  background: #fff;
+  cursor: pointer;
+  transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease;
+}
+.task:hover { border-color: #cbd5e1; box-shadow: 0 4px 12px rgba(16, 24, 40, .06); transform: translateY(-1px); }
+.task:focus-within { border-color: #84adf9; box-shadow: 0 0 0 3px rgba(37, 99, 235, .12); }
+
+/* Header */
+.task-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+h3 { margin: 0; color: #182230; font-size: 16px; font-weight: 650; letter-spacing: -.015em; line-height: 1.35; }
+
+.badge { flex: 0 0 auto; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .035em; line-height: 1.35; text-transform: uppercase; }
+.badge-TODO { background: #f2f4f7; color: #475467; }
+.badge-IN_PROGRESS { background: #fffaeb; color: #93370d; }
+.badge-DONE { background: #ecfdf3; color: #027a48; }
+
+.description { margin: 8px 0 0; color: #475467; font-size: 14px; line-height: 1.5; }
+
+/* Meta row: assignee + progress */
+.meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; }
+.assignee { display: inline-flex; align-items: center; gap: 8px; color: #667085; font-size: 13px; }
+.avatar {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: #eef2ff; color: #3538cd;
+  font-size: 11px; font-weight: 700; text-transform: uppercase;
+}
+.assignee-name { color: #344054; font-weight: 500; }
+.progress { color: #667085; font-size: 12px; font-weight: 500; }
+
+/* Subtasks */
+.subtasks { display: grid; gap: 8px; margin: 14px 0 0; padding: 14px 0 0; border-top: 1px solid #eaecf0; list-style: none; }
+.subtasks li { display: flex; align-items: center; gap: 10px; color: #475467; font-size: 13px; }
+.check {
+  display: inline-flex; align-items: center; justify-content: center;
+  flex: 0 0 auto; width: 16px; height: 16px;
+  border: 1.5px solid #d0d5dd; border-radius: 4px; background: #fff; color: #fff;
+}
+.subtasks .done .check { background: #175cd3; border-color: #175cd3; }
+.subtasks .done .subtask-title { color: #98a2b3; text-decoration: line-through; }
+
+/* Actions */
+.actions { display: flex; gap: 8px; margin-top: 16px; padding-top: 14px; border-top: 1px solid #eaecf0; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 6px 14px; border-radius: 6px;
+  font-size: 13px; font-weight: 600; line-height: 1.4; text-decoration: none;
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+.btn-primary { background: #175cd3; border: 1px solid #175cd3; color: #fff; }
+.btn-primary:hover { background: #1849a9; border-color: #1849a9; }
+.btn-secondary { background: #fff; border: 1px solid #d0d5dd; color: #344054; }
+.btn-secondary:hover { background: #f9fafb; border-color: #98a2b3; }
+.btn:focus-visible { outline: 3px solid rgba(37, 99, 235, .25); outline-offset: 1px; }
+
+@media (max-width: 480px) {
+  .task { padding: 16px; }
+  .task-header { gap: 10px; }
+  h3 { font-size: 15px; }
+  .btn { flex: 1; }
+}

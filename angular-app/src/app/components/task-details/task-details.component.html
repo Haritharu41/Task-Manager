@@ -1,0 +1,46 @@
+<div class="page" *ngIf="task; else notFound">
+  <div class="header">
+    <h1>{{ task.title }}</h1>
+    <span class="badge" [attr.data-status]="task.status">{{ task.status }}</span>
+  </div>
+
+  <div class="card">
+    <div class="field">
+      <label>Description</label>
+      <p>{{ task.description || '—' }}</p>
+    </div>
+
+    <div class="field">
+      <label>Assignee</label>
+      <p>{{ task.assignee || 'Unassigned' }}</p>
+    </div>
+
+    <div class="field">
+      <label>Status</label>
+      <p>{{ task.status }}</p>
+    </div>
+
+    <hr />
+
+    <div class="field">
+      <label>Subtasks ({{ doneCount }}/{{ task.subtasks?.length || 0 }})</label>
+
+      <ul class="subtasks" *ngIf="task.subtasks?.length; else noSubtasks">
+        <li *ngFor="let s of task.subtasks" [class.done]="s.isDone">
+          <input type="checkbox" [checked]="s.isDone" disabled />
+          <span>{{ s.title }}</span>
+        </li>
+      </ul>
+      <ng-template #noSubtasks><p>No subtasks</p></ng-template>
+    </div>
+
+    <hr />
+
+    <div class="actions">
+      <a class="btn-primary" [routerLink]="['/tasks/edit', task.id]">Edit</a>
+      <a class="btn-link" routerLink="/tasks">Back</a>
+    </div>
+  </div>
+</div>
+
+<ng-template #notFound><p>Task not found.</p></ng-template>

@@ -1,0 +1,37 @@
+.page { max-width: 720px; margin: 0 auto; padding: 24px; }
+.header { display: flex; align-items: center; gap: 12px; }
+h1 { margin: 0 0 16px; font-size: 28px; color: #111827; }
+
+.card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 24px;
+}
+
+.field { margin-bottom: 20px; }
+.field label { display: block; font-size: 13px; font-weight: 600; color: #374151; margin-bottom: 6px; }
+.field p { margin: 0; color: #111827; white-space: pre-wrap; }
+
+hr { border: 0; border-top: 1px solid #e5e7eb; margin: 20px 0; }
+
+.badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: #e0e7ff;
+  color: #3b0ff0;
+}
+
+.subtasks { list-style: none; padding: 0; margin: 0; }
+.subtasks li { display: flex; align-items: center; gap: 10px; padding: 8px 0; }
+.subtasks li.done span { text-decoration: line-through; color: #6b7280; }
+
+.actions { display: flex; align-items: center; gap: 16px; }
+.btn-primary {
+  background: #3b0ff0; color: #fff;
+  padding: 8px 16px; border-radius: 6px;
+  text-decoration: none; font-weight: 600;
+}
+.btn-link { color: #374151; font-weight: 600; text-decoration: none; }

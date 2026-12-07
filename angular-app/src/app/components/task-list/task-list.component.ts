@@ -35,9 +35,7 @@ export class TaskListComponent implements OnInit {
         this.loading = false;
       }
     });
-    // NOT BEST PRACTICE: we subscribe by hand because it is easy to follow. Many Angular
-    // projects use the async pipe in the template instead (tasks$ | async). HttpClient
-    // completes after one answer, so we do not need to unsubscribe here.
+
   }
 
   // used in the next step
@@ -45,7 +43,7 @@ export class TaskListComponent implements OnInit {
     this.selectedTask = task;
   }
 
-  // BEST PRACTICE: trackBy lets Angular update only the changed items when the list reloads
+
   trackById(index: number, task: Task): number {
     return task.id;
   }
