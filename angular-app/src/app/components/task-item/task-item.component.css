@@ -52,13 +52,17 @@ h3 { margin: 0; color: #182230; font-size: 16px; font-weight: 650; letter-spacin
 .btn {
   display: inline-flex; align-items: center; justify-content: center;
   padding: 6px 14px; border-radius: 6px;
-  font-size: 13px; font-weight: 600; line-height: 1.4; text-decoration: none;
+  font: inherit; font-size: 13px; font-weight: 600; line-height: 1.4; text-decoration: none;
   transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+  cursor: pointer;
 }
 .btn-primary { background: #175cd3; border: 1px solid #175cd3; color: #fff; }
 .btn-primary:hover { background: #1849a9; border-color: #1849a9; }
 .btn-secondary { background: #fff; border: 1px solid #d0d5dd; color: #344054; }
 .btn-secondary:hover { background: #f9fafb; border-color: #98a2b3; }
+.btn-danger { margin-left: auto; border: 1px solid #fecdca; background: #fff; color: #b42318; }
+.btn-danger:hover { border-color: #fda29b; background: #fffbfa; }
+.btn:disabled { cursor: wait; opacity: .65; }
 .btn:focus-visible { outline: 3px solid rgba(37, 99, 235, .25); outline-offset: 1px; }
 
 @media (max-width: 480px) {

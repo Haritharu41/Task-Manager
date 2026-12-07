@@ -224,3 +224,44 @@ func updateTask(db *sql.DB) http.HandlerFunc {
 		writeJSON(w, http.StatusOK, in)
 	}
 }
+
+// DELETE /db/tasks/{id}
+func deleteTask(db *sql.DB) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		id, ok := parseID(w, r)
+		if !ok {
+			return
+		}
+
+		// Subtasks reference their parent task, so remove them in the same
+		// transaction before deleting the task itself.
+		tx, err := db.Begin()
+		if err != nil {
+			writeError(w, http.StatusInternalServerError, err.Error())
+			return
+		}
+		defer tx.Rollback()
+
+		if _, err := tx.Exec(`DELETE FROM subtasks WHERE task_id = :1`, id); err != nil {
+			writeError(w, http.StatusInternalServerError, err.Error())
+			return
+		}
+
+		result, err := tx.Exec(`DELETE FROM tasks WHERE id = :1`, id)
+		if err != nil {
+			writeError(w, http.StatusInternalServerError, err.Error())
+			return
+		}
+		if count, _ := result.RowsAffected(); count == 0 {
+			writeError(w, http.StatusNotFound, "task not found")
+			return
+		}
+
+		if err := tx.Commit(); err != nil {
+			writeError(w, http.StatusInternalServerError, err.Error())
+			return
+		}
+
+		w.WriteHeader(http.StatusNoContent)
+	}
+}

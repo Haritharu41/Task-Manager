@@ -11,6 +11,7 @@ const routes: Routes = [
   { path: 'tasks/new', component: TaskFormComponent },
   { path: 'tasks/edit/:id', component: TaskFormComponent }, // :id is read with ActivatedRoute
   {path: 'task/view', component: TaskDetailsComponent}, // :id is read with ActivatedRoute
+  {path: 'task/delete/:id', component: TaskDetailsComponent}, // :id is read with ActivatedRoute
   { path: '**', redirectTo: 'tasks' }
 ];
 

@@ -30,5 +30,8 @@
   <div class="actions">
     <a class="btn btn-primary" [routerLink]="['/tasks', 'edit', task.id]" (click)="$event.stopPropagation()">Edit</a>
     <a class="btn btn-secondary" [routerLink]="['/task', 'view']" [queryParams]="{id:task.id}" (click)="$event.stopPropagation()">View</a>
+    <button class="btn btn-danger" type="button" [disabled]="deleting" (click)="onDelete($event)">
+      {{ deleting ? 'Deleting…' : 'Delete' }}
+    </button>
   </div>
 </div>

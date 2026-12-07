@@ -17,5 +17,7 @@
 <app-task-item
   *ngFor="let task of tasks; trackBy: trackById"
   [task]="task"
-  (selected)="onTaskSelected($event)">
+  [deleting]="deletingTaskId === task.id"
+  (selected)="onTaskSelected($event)"
+  (deleteRequested)="onTaskDeleteRequested($event)">
 </app-task-item>

@@ -29,4 +29,9 @@ export class TaskService {
   updateTask(id: number, task: TaskPayload): Observable<Task> {
     return this.http.put<Task>(`${this.apiUrl}/${id}`, task);
   }
+
+  // DELETE /api/tasks/{id}
+  deleteTask(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/${id}`);
+  }
 }
