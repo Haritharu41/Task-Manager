@@ -6,6 +6,7 @@
 
   <p class="description" *ngIf="task.description">{{ task.description }}</p>
   <p class="assignee">Assignee: {{ task.assignee || 'unassigned' }}</p>
+  <a class="edit-link" [routerLink]="['/tasks', task.id, 'edit']" (click)="$event.stopPropagation()">Edit</a>
 
   <ul class="subtasks" *ngIf="task.subtasks.length > 0">
     <li *ngFor="let subtask of task.subtasks" [class.done]="subtask.isDone">

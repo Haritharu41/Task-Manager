@@ -1,0 +1,55 @@
+<h2>{{ taskId === null ? 'New task' : 'Edit task' }}</h2>
+
+<p *ngIf="loading">Loading...</p>
+
+<div class="error" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+<form *ngIf="!loading && !loadFailed" [formGroup]="form" (ngSubmit)="save()">
+
+  <label>
+    Title *
+    <input type="text" formControlName="title">
+  </label>
+  <div class="field-error" *ngIf="title?.invalid && title?.touched">
+    Title is required (up to 200 characters).
+  </div>
+
+  <label>
+    Description
+    <textarea rows="3" formControlName="description"></textarea>
+  </label>
+
+  <label>
+    Assignee
+    <input type="text" formControlName="assignee">
+  </label>
+
+  <label>
+    Status
+    <select formControlName="status">
+      <option *ngFor="let status of statuses" [value]="status">{{ statusLabels[status] }}</option>
+    </select>
+  </label>
+
+  <h3>Subtasks</h3>
+
+  <div formArrayName="subtasks">
+    <div class="subtask-row" *ngFor="let subtask of subtasks.controls; let i = index" [formGroupName]="i">
+      <input type="checkbox" formControlName="isDone" title="Done">
+      <input type="text" formControlName="title" placeholder="Subtask title">
+      <button type="button" (click)="removeSubtask(i)">Remove</button>
+
+      <div class="field-error" *ngIf="subtask.get('title')?.invalid && subtask.get('title')?.touched">
+        Subtask title is required.
+      </div>
+    </div>
+  </div>
+
+  <p class="hint" *ngIf="subtasks.length === 0">No subtasks yet.</p>
+  <button type="button" (click)="addSubtask()">+ Add subtask</button>
+
+  <div class="actions">
+    <button type="submit" [disabled]="saving">{{ saving ? 'Saving...' : 'Save' }}</button>
+    <a routerLink="/tasks">Cancel</a>
+  </div>
+</form>

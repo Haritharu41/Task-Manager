@@ -9,3 +9,5 @@ h3 { margin: 0; }
 .badge-DONE { background: #c8f0c8; }
 .subtasks { margin: 8px 0 0; padding-left: 0; list-style: none; }
 .subtasks .done { text-decoration: line-through; color: #888; }
+
+.edit-link { color: #2c7be5; font-size: 14px; }
