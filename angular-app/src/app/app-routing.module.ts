@@ -13,7 +13,7 @@ const routes: Routes = [
       { path: '', component: TaskListComponent },              // /tasks
       { path: 'new', component: TaskFormComponent },           // /tasks/new
       { path: 'edit/:id', component: TaskFormComponent },      // /tasks/edit/5
-      { path: 'view/:id', component: TaskDetailsComponent },   // /tasks/view/5
+      { path: 'view', component: TaskDetailsComponent },   // /tasks/view/5
       { path: 'delete/:id', component: TaskDetailsComponent }, // /tasks/delete/5
     ],
   },

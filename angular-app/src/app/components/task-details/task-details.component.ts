@@ -19,6 +19,7 @@ export class TaskDetailsComponent implements OnInit {
   ngOnInit() {
     this.route.queryParamMap.subscribe(params => {
       const id = params.get('id');
+      console.log('TaskDetailsComponent: id =', id);
      if (id) {
       this.taskService.getTask(+id).subscribe(t => this.task = t);
     }
