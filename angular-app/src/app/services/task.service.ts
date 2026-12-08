@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
 import { Task, TaskPayload } from '../models/task.model';
@@ -11,8 +11,13 @@ export class TaskService {
   constructor(private http: HttpClient) {}
 
   // GET /api/tasks
-  getTasks(): Observable<Task[]> {
-    return this.http.get<Task[]>(this.apiUrl);
+  getTasks(q:string=''): Observable<Task[]> {
+    let params = new HttpParams();
+  if (q.trim()) {
+    params = params.set('q', q.trim());
+  }
+
+    return this.http.get<Task[]>(this.apiUrl, { params});
   }
 
   // GET /api/tasks/{id}

@@ -1,9 +1,16 @@
 package com.taskapp.client;
 
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import com.taskapp.error.ApiException;
 import com.taskapp.model.GoStats;
 import com.taskapp.model.StatusRequest;
 import com.taskapp.model.TaskRequest;
+
 import io.vertx.core.Future;
 import io.vertx.core.buffer.Buffer;
 import io.vertx.core.http.HttpMethod;
@@ -13,8 +20,6 @@ import io.vertx.core.json.JsonObject;
 import io.vertx.ext.web.client.HttpRequest;
 import io.vertx.ext.web.client.HttpResponse;
 import io.vertx.ext.web.client.WebClient;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 public class GoClient {
 
@@ -33,8 +38,14 @@ public class GoClient {
 
     // ---- one method per Go endpoint ----
 
-    public Future<JsonArray> listTasks() {
-        return send(HttpMethod.GET, "/db/tasks", null).map(Buffer::toJsonArray);
+    public Future<JsonArray> listTasks(String q) {
+        String path = "/db/tasks";
+
+    if (q != null && !q.isBlank()) {
+        path += "?q=" + URLEncoder.encode(q.trim(), StandardCharsets.UTF_8);
+    }
+
+    return send(HttpMethod.GET, path, null).map(Buffer::toJsonArray);
     }
 
     public Future<JsonObject> getTask(int id) {

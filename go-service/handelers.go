@@ -1,13 +1,17 @@
 package main
 
-import "net/http"
+import (
+	"net/http"
+	"strings"
+)
 
 // Handlers only deal with HTTP: read the request, call the store, write the answer.
 
 // GET /db/tasks
 func listTasks(store *TaskStore) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
-		tasks, err := store.List(r.Context()) // r.Context() cancels the query if the client leaves
+		q := strings.TrimSpace(r.URL.Query().Get("q"))
+		tasks, err := store.List(r.Context(), q) // r.Context() cancels the query if the client leaves
 		if err != nil {
 			handleError(w, err)
 			return

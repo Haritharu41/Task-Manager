@@ -1,14 +1,16 @@
 package com.taskapp.service;
 
+import java.util.List;
+
 import com.taskapp.client.GoClient;
 import com.taskapp.error.ApiException;
 import com.taskapp.model.StatusRequest;
 import com.taskapp.model.TaskRequest;
 import com.taskapp.validation.TaskValidator;
+
 import io.vertx.core.Future;
 import io.vertx.core.json.JsonArray;
 import io.vertx.core.json.JsonObject;
-import java.util.List;
 
 public class TaskService {
 
@@ -18,8 +20,8 @@ public class TaskService {
         this.goClient = goClient;
     }
 
-    public Future<JsonArray> list() {
-        return goClient.listTasks();
+    public Future<JsonArray> list(String q) {
+        return goClient.listTasks(q);
     }
 
     public Future<JsonObject> create(TaskRequest task) {

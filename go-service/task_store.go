@@ -40,9 +40,18 @@ func scanTask(s scanner) (Task, error) {
 }
 
 // List returns all tasks, newest first, each with its subtasks.
-func (s *TaskStore) List(ctx context.Context) ([]Task, error) {
-	rows, err := s.db.QueryContext(ctx,
-		`SELECT `+taskColumns+` FROM tasks ORDER BY created_at DESC, id DESC`)
+func (s *TaskStore) List(ctx context.Context, q string) ([]Task, error) {
+	query := `SELECT ` + taskColumns + ` FROM tasks`
+	args := []interface{}{}
+
+	if q != "" {
+		query += ` WHERE UPPER(title) LIKE '%' || UPPER(:1) || '%'
+			OR UPPER(status) LIKE '%' || UPPER(:1) || '%'`
+		args = append(args, q)
+	}
+	query += ` ORDER BY created_at DESC, id DESC`
+
+	rows, err := s.db.QueryContext(ctx, query, args...)
 	if err != nil {
 		return nil, fmt.Errorf("list tasks: %w", err)
 	}

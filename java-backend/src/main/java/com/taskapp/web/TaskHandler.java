@@ -4,6 +4,7 @@ import com.taskapp.error.ApiException;
 import com.taskapp.model.StatusRequest;
 import com.taskapp.model.TaskRequest;
 import com.taskapp.service.TaskService;
+
 import io.vertx.core.json.DecodeException;
 import io.vertx.core.json.JsonObject;
 import io.vertx.ext.web.RoutingContext;
@@ -18,7 +19,8 @@ public class TaskHandler {
 
     // GET /api/tasks
     public void list(RoutingContext ctx) {
-        taskService.list()
+          String q = ctx.request().getParam("q");   // null if not in the URL
+        taskService.list(q)
                 .onSuccess(tasks -> Responses.sendJson(ctx, 200, tasks))
                 .onFailure(ctx::fail); // sends the error to Responses.handleFailure
     }

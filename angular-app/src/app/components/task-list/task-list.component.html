@@ -1,6 +1,10 @@
 <div class="page-heading">
   <h2>Tasks</h2>
-  <a class="new-task" routerLink="/tasks/new">New task</a>
+  <div clsass="flex-row">
+
+    <input type="text" class="search-input" [formControl]="searchControl" placeholder="Search tasks..." />
+    <a class="new-task" routerLink="/tasks/new">New task</a>
+  </div>
 </div>
 
 <p class="loading" *ngIf="loading">Loading tasks…</p>
