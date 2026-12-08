@@ -23,3 +23,11 @@ type Stats struct {
 	ByStatus   map[string]int `json:"byStatus"`
 	ByAssignee map[string]int `json:"byAssignee"`
 }
+
+const (
+	StatusTodo       = "TODO"
+	StatusInProgress = "IN_PROGRESS"
+	StatusDone       = "DONE"
+)
+
+var allStatuses = []string{StatusTodo, StatusInProgress, StatusDone}
