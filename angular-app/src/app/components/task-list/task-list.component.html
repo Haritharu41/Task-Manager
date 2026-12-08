@@ -21,3 +21,12 @@
   (selected)="onTaskSelected($event)"
   (deleteRequested)="onTaskDeleteRequested($event)">
 </app-task-item>
+
+<app-delete-confirmation-modal
+  [open]="taskPendingDeletion !== null"
+  [itemName]="taskPendingDeletion?.title || ''"
+  itemType="task"
+  [busy]="deletingTaskId !== null"
+  (confirmed)="confirmDelete()"
+  (cancelled)="cancelDelete()">
+</app-delete-confirmation-modal>

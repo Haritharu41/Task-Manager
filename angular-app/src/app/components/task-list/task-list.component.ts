@@ -14,6 +14,7 @@ export class TaskListComponent implements OnInit {
   errorMessage = '';
   selectedTask: Task | null = null; // used in the next step
   deletingTaskId: number | null = null;
+  taskPendingDeletion: Task | null = null;
 
   constructor(private taskService: TaskService) {}
 
@@ -45,7 +46,20 @@ export class TaskListComponent implements OnInit {
   }
 
   onTaskDeleteRequested(task: Task): void {
-    if (!window.confirm(`Delete "${task.title}"? This cannot be undone.`)) {
+    if (this.deletingTaskId !== null) {
+      return;
+    }
+
+    this.taskPendingDeletion = task;
+  }
+
+  cancelDelete(): void {
+    this.taskPendingDeletion = null;
+  }
+
+  confirmDelete(): void {
+    const task = this.taskPendingDeletion;
+    if (!task) {
       return;
     }
 
@@ -58,10 +72,12 @@ export class TaskListComponent implements OnInit {
         if (this.selectedTask?.id === task.id) {
           this.selectedTask = null;
         }
+        this.taskPendingDeletion = null;
         this.deletingTaskId = null;
       },
       error: () => {
         this.errorMessage = `Could not delete "${task.title}". Please try again.`;
+        this.taskPendingDeletion = null;
         this.deletingTaskId = null;
       }
     });
