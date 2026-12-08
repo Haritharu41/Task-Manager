@@ -7,12 +7,17 @@ import { TaskDetailsComponent } from './components/task-details/task-details.com
 
 const routes: Routes = [
   { path: '', redirectTo: 'tasks', pathMatch: 'full' },
-  { path: 'tasks', component: TaskListComponent },
-  { path: 'tasks/new', component: TaskFormComponent },
-  { path: 'tasks/edit/:id', component: TaskFormComponent }, // :id is read with ActivatedRoute
-  {path: 'task/view', component: TaskDetailsComponent}, // :id is read with ActivatedRoute
-  {path: 'task/delete/:id', component: TaskDetailsComponent}, // :id is read with ActivatedRoute
-  { path: '**', redirectTo: 'tasks' }
+  {
+    path: 'tasks',                       // prefix('tasks')
+    children: [
+      { path: '', component: TaskListComponent },              // /tasks
+      { path: 'new', component: TaskFormComponent },           // /tasks/new
+      { path: 'edit/:id', component: TaskFormComponent },      // /tasks/edit/5
+      { path: 'view/:id', component: TaskDetailsComponent },   // /tasks/view/5
+      { path: 'delete/:id', component: TaskDetailsComponent }, // /tasks/delete/5
+    ],
+  },
+  { path: '**', redirectTo: 'tasks' },
 ];
 
 @NgModule({
