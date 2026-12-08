@@ -50,7 +50,7 @@ func getSubtasks(db *sql.DB, taskID int) []Subtask {
 func listTasks(db *sql.DB) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		rows, err := db.Query(`SELECT id, title, description, status, assignee
-                       FROM tasks ORDER BY id`)
+                       FROM tasks ORDER BY created_at DESC, id DESC`)
 if err != nil {
 	writeError(w, http.StatusInternalServerError, err.Error())
 	return
