@@ -24,10 +24,13 @@ export class TaskListComponent implements OnInit, OnDestroy {
   searchControl = new FormControl('');
   private destroy$ = new Subject<void>()
 
-  constructor(private taskService: TaskService) {}
+  constructor(private taskService: TaskService) {
+      console.log('TaskList constructor');
+  }
 
   // runs once when the component is shown, like a controller method for the page
   ngOnInit(): void {
+    console.log('TaskListComponent.ngOnInit()');
   this.searchControl.valueChanges.pipe(
     startWith(''),                       // first load, empty search
     map(q => (q ?? '').trim()),
