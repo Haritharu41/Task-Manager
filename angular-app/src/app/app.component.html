@@ -6,5 +6,6 @@
 </header>
 
 <main>
+  <button *ngIf="auth.isLoggedIn()" (click)="logout()">Logout</button>
   <router-outlet></router-outlet>
 </main>
