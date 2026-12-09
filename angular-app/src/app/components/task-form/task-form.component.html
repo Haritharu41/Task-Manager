@@ -37,7 +37,7 @@
     <div class="subtask-row" *ngFor="let subtask of subtasks.controls; let i = index" [formGroupName]="i">
       <input type="checkbox" formControlName="isDone" title="Done">
       <input type="text" formControlName="title" placeholder="Subtask title">
-      <button type="button" (click)="removeSubtask(i)">Remove</button>
+      <button type="button" (click)="removeSubtask(i)" *ngIf="!isViewMode">Remove</button>
 
       <div class="field-error" *ngIf="subtask.get('title')?.invalid && subtask.get('title')?.touched">
         Subtask title is required.
@@ -46,10 +46,10 @@
   </div>
 
   <p class="hint" *ngIf="subtasks.length === 0">No subtasks yet.</p>
-  <button type="button" (click)="addSubtask()">+ Add subtask</button>
+  <button type="button" (click)="addSubtask()" *ngIf="!isViewMode">+ Add subtask</button>
 
   <div class="actions">
-    <button type="submit" [disabled]="saving">{{ saving ? 'Saving...' : 'Save' }}</button>
+    <button type="submit" [disabled]="saving" *ngIf="!isViewMode">{{ saving ? 'Saving...' : 'Save' }}</button>
     <a routerLink="/tasks">Cancel</a>
   </div>
 </form>

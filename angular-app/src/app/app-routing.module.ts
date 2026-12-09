@@ -16,8 +16,8 @@ const routes: Routes = [
       { path: '', component: TaskListComponent },              // /tasks
       { path: 'new', component: TaskFormComponent },           // /tasks/new
       { path: 'edit/:id', component: TaskFormComponent },      // /tasks/edit/5
-      { path: 'view', component: TaskDetailsComponent },   // /tasks/view/5
-      { path: 'delete/:id', component: TaskDetailsComponent }, // /tasks/delete/5
+      { path: 'view/:id', component: TaskFormComponent , data: { mode: 'view' }},   // /tasks/view/5
+      { path: 'delete/:id', component: TaskDetailsComponent ,}, // /tasks/delete/5
     ],
   },
   { path: 'login', component: LoginComponent },

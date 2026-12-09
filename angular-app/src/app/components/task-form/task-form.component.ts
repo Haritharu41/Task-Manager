@@ -27,6 +27,7 @@ export class TaskFormComponent implements OnInit {
 
   statuses = TASK_STATUSES;
   statusLabels = STATUS_LABELS;
+  isViewMode = false; // true if the user is only viewing the task, not editing it
 
   constructor(
     private fb: FormBuilder,
@@ -64,6 +65,9 @@ export class TaskFormComponent implements OnInit {
   ngOnInit(): void {
     // the URL /tasks/5/edit has an id, the URL /tasks/new has none
     const id = this.route.snapshot.paramMap.get('id');
+    const mode = this.route.snapshot.data['mode'];
+    this.isViewMode = mode === 'view';
+
     if (id !== null) {
       this.taskId = Number(id);
       this.loadTask(this.taskId);
@@ -113,6 +117,10 @@ export class TaskFormComponent implements OnInit {
         task.subtasks.forEach((subtask) =>
           this.subtasks.push(this.createSubtaskGroup(subtask))
         );
+
+        if (this.isViewMode) {
+          this.form.disable(); // all controls become read-only
+        }
         this.loading = false;
       },
       error: (err: HttpErrorResponse) => {
