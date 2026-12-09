@@ -3,9 +3,10 @@
   <nav>
     <a routerLink="/tasks">Tasks</a>
   </nav>
+
+  <button class="logout-button" *ngIf="auth.isLoggedIn()" (click)="logout()">Logout</button>
 </header>
 
 <main>
-  <button *ngIf="auth.isLoggedIn()" (click)="logout()">Logout</button>
   <router-outlet></router-outlet>
 </main>
