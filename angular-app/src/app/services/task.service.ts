@@ -10,14 +10,16 @@ export class TaskService {
 
   constructor(private http: HttpClient) {}
 
-  // GET /api/tasks
-  getTasks(q:string=''): Observable<Task[]> {
+  // GET /api/tasks?q=... (database-backed search)
+  getTasks(q = ''): Observable<Task[]> {
     let params = new HttpParams();
-  if (q.trim()) {
-    params = params.set('q', q.trim());
-  }
+    const search = q.trim();
 
-    return this.http.get<Task[]>(this.apiUrl, { params});
+    if (search) {
+      params = params.set('q', search);
+    }
+
+    return this.http.get<Task[]>(this.apiUrl, { params });
   }
 
   // GET /api/tasks/{id}

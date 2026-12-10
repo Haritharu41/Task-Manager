@@ -1,13 +1,10 @@
-import { Component, OnInit,OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 
-import { Task } from '../../models/task.model';
+import { STATUS_LABELS, TASK_STATUSES, Task, TaskStatus } from '../../models/task.model';
 import { TaskService } from '../../services/task.service';
 import { FormControl } from '@angular/forms';
-import { EMPTY, of, Subject } from 'rxjs';
-import {
-  catchError, debounceTime, distinctUntilChanged, map,
-  startWith, switchMap, takeUntil, tap
-} from 'rxjs/operators';
+import { EMPTY, Subject } from 'rxjs';
+import { catchError, debounceTime, distinctUntilChanged, map, startWith, switchMap, takeUntil, tap } from 'rxjs/operators';
 
 @Component({
   selector: 'app-task-list',
@@ -18,54 +15,51 @@ export class TaskListComponent implements OnInit, OnDestroy {
   tasks: Task[] = [];
   loading = true;
   errorMessage = '';
-  selectedTask: Task | null = null; // used in the next step
+  selectedTask: Task | null = null;
   deletingTaskId: number | null = null;
   taskPendingDeletion: Task | null = null;
   searchControl = new FormControl('');
-  private destroy$ = new Subject<void>()
+  statusControl = new FormControl('ALL');
+  statuses = TASK_STATUSES;
+  statusLabels = STATUS_LABELS;
+  private destroy$ = new Subject<void>();
 
-  constructor(private taskService: TaskService) {
-      console.log('TaskList constructor');
-  }
+  constructor(private taskService: TaskService) {}
 
-  // runs once when the component is shown, like a controller method for the page
   ngOnInit(): void {
-    console.log('TaskListComponent.ngOnInit()');
-  this.searchControl.valueChanges.pipe(
-    startWith(''),                       // first load, empty search
-    map(q => (q ?? '').trim()),
-    debounceTime(300),
-    distinctUntilChanged(),
-    tap(() => {
-      this.loading = true;
-      this.errorMessage = '';
-    }),
-    switchMap(q =>
-      this.taskService.getTasks(q).pipe(
+    this.searchControl.valueChanges.pipe(
+      startWith(''),
+      map(query => (query ?? '').trim()),
+      debounceTime(300),
+      distinctUntilChanged(),
+      tap(() => {
+        this.loading = true;
+        this.errorMessage = '';
+      }),
+      switchMap(query => this.taskService.getTasks(query).pipe(
         catchError(() => {
           this.errorMessage = 'Could not load tasks. Is the Java API running?';
           this.loading = false;
-          return EMPTY;                  // keep the stream alive, keep old list
+          return EMPTY;
         })
-      )
-    ),
-    takeUntil(this.destroy$)             // stops the stream when the page is left
-  ).subscribe(tasks => {
-    this.tasks = tasks;
-    this.loading = false;
-  });
-}
+      )),
+      takeUntil(this.destroy$)
+    ).subscribe(tasks => {
+      this.tasks = tasks;
+      this.loading = false;
+    });
+  }
 
-ngOnDestroy(): void {
-  this.destroy$.next();
-  this.destroy$.complete();
-}
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
 
   loadTasks(): void {
     this.loading = true;
     this.errorMessage = '';
 
-    this.taskService.getTasks().subscribe({
+    this.taskService.getTasks((this.searchControl.value ?? '').trim()).subscribe({
       next: (tasks) => {
         this.tasks = tasks;
         this.loading = false;
@@ -75,10 +69,23 @@ ngOnDestroy(): void {
         this.loading = false;
       }
     });
-
   }
 
-  // used in the next step
+  get filteredTasks(): Task[] {
+    const status = this.statusControl.value as 'ALL' | TaskStatus;
+
+    if (status === 'ALL') {
+      return this.tasks;
+    }
+
+    return this.tasks.filter(task => task.status === status);
+  }
+
+  clearFilters(): void {
+    this.searchControl.setValue('');
+    this.statusControl.setValue('ALL');
+  }
+
   onTaskSelected(task: Task): void {
     this.selectedTask = task;
   }
@@ -120,7 +127,6 @@ ngOnDestroy(): void {
       }
     });
   }
-
 
   trackById(index: number, task: Task): number {
     return task.id;

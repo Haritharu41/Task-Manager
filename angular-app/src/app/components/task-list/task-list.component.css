@@ -17,13 +17,49 @@ h2 {
   font-weight: 700;
   letter-spacing: -.035em;
 }
-.search-input {
+
+.task-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.search-input,
+.status-filter {
+  height: 38px;
+  box-sizing: border-box;
   padding: 8px 12px;
   border: 1px solid #d0d5dd;
   border-radius: 6px;
+  background: #fff;
   font-size: 14px;
   color: #344054;
-  margin: 6px;
+}
+
+.search-input {
+  width: 190px;
+}
+
+.status-filter {
+  min-width: 130px;
+}
+
+.clear-filter {
+  height: 38px;
+  padding: 0 10px;
+  border: 1px solid #d0d5dd;
+  border-radius: 6px;
+  background: #fff;
+  color: #475467;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.clear-filter:hover {
+  background: #f9fafb;
 }
 
 .new-task {
@@ -98,8 +134,18 @@ h2 {
     margin-bottom: 22px;
   }
 
+  .task-controls,
+  .search-input,
+  .status-filter,
   .new-task {
     width: 100%;
+  }
+
+  .clear-filter {
+    width: 100%;
+  }
+
+  .new-task {
     justify-content: center;
   }
 

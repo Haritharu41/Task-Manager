@@ -1,7 +1,6 @@
 // the three statuses Java accepts
 export type TaskStatus = 'TODO' | 'IN_PROGRESS' | 'DONE';
 
-// BEST PRACTICE: one shared list and one shared label map, not a copy in each component
 export const TASK_STATUSES: TaskStatus[] = ['TODO', 'IN_PROGRESS', 'DONE'];
 
 export const STATUS_LABELS: Record<TaskStatus, string> = {
@@ -11,7 +10,7 @@ export const STATUS_LABELS: Record<TaskStatus, string> = {
 };
 
 export interface Subtask {
-  id?: number; // optional: a new subtask has no id yet
+  id?: number;
   title: string;
   isDone: boolean;
 }
@@ -26,7 +25,6 @@ export interface Task {
   subtasks: Subtask[];
 }
 
-// what we send to Java when we create or update (no id: the id comes from the URL or the database)
 export interface TaskPayload {
   title: string;
   description: string;

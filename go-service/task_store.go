@@ -46,7 +46,14 @@ func (s *TaskStore) List(ctx context.Context, q string) ([]Task, error) {
 
 	if q != "" {
 		query += ` WHERE UPPER(title) LIKE '%' || UPPER(:1) || '%'
-			OR UPPER(status) LIKE '%' || UPPER(:1) || '%'`
+			OR UPPER(NVL(description, '')) LIKE '%' || UPPER(:1) || '%'
+			OR UPPER(status) LIKE '%' || UPPER(:1) || '%'
+			OR UPPER(NVL(assignee, '')) LIKE '%' || UPPER(:1) || '%'
+			OR EXISTS (
+				SELECT 1 FROM subtasks
+				WHERE subtasks.task_id = tasks.id
+				AND UPPER(title) LIKE '%' || UPPER(:1) || '%'
+			)`
 		args = append(args, q)
 	}
 	query += ` ORDER BY created_at DESC, id DESC`
