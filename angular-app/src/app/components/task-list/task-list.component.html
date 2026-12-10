@@ -9,7 +9,7 @@
       aria-label="Search tasks" />
 
     <select class="status-filter" [formControl]="statusControl" aria-label="Filter by status">
-      <option value="ALL">All statuses</option>
+      <option value="ALL">All</option>
       <option *ngFor="let status of statuses" [value]="status">
         {{ statusLabels[status] }}
       </option>

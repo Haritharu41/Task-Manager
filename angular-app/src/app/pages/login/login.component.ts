@@ -7,7 +7,7 @@ import { AuthService } from '../../services/auth.service';
 @Component({
   selector: 'app-login',
   templateUrl: './login.component.html',
-  styleUrls: ['./login.component.css']
+  styleUrls: ['./login.component.css'],
 })
 export class LoginComponent {
   form: FormGroup;
@@ -21,19 +21,23 @@ export class LoginComponent {
   ) {
     this.form = this.fb.group({
       email: ['', [Validators.required, Validators.email]],
-      password: ['', [Validators.required, Validators.minLength(6)]]
+      password: ['', [Validators.required, Validators.minLength(6)]],
     });
   }
 
   // shortcuts used in the template
-  get email() { return this.form.get('email')!; }
-  get password() { return this.form.get('password')!; }
+  get email() {
+    return this.form.get('email')!;
+  }
+  get password() {
+    return this.form.get('password')!;
+  }
 
   onSubmit(): void {
     this.errorMessage = '';
 
     if (this.form.invalid) {
-      this.form.markAllAsTouched();   // shows all validation errors at once
+      this.form.markAllAsTouched(); // shows all validation errors at once
       return;
     }
 
@@ -43,7 +47,7 @@ export class LoginComponent {
       this.router.navigate(['/tasks']);
     } else {
       this.errorMessage = 'Wrong email or password.';
-      this.password.reset();          // clear only the password field
+      this.password.reset();
     }
   }
 }
