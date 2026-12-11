@@ -11,9 +11,10 @@ import { TaskFormComponent } from './components/task-form/task-form.component';
 import { TaskDetailsComponent } from './components/task-details/task-details.component';
 import { DeleteConfirmationModalComponent } from './components/delete-confirmation-modal/delete-confirmation-modal.component';
 import { LoginComponent } from './pages/login/login.component';
+import { UnauthorizeComponent } from './components/unauthorize/unauthorize.component';
 
 @NgModule({
-  declarations: [AppComponent, TaskListComponent, TaskItemComponent, TaskFormComponent, TaskDetailsComponent, DeleteConfirmationModalComponent, LoginComponent],
+  declarations: [AppComponent, TaskListComponent, TaskItemComponent, TaskFormComponent, TaskDetailsComponent, DeleteConfirmationModalComponent, LoginComponent, UnauthorizeComponent],
   imports: [BrowserModule, HttpClientModule, ReactiveFormsModule, AppRoutingModule, FormsModule],
   providers: [],
   bootstrap: [AppComponent]

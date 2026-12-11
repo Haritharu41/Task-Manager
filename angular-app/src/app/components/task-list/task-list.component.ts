@@ -5,6 +5,7 @@ import { TaskService } from '../../services/task.service';
 import { FormControl } from '@angular/forms';
 import { EMPTY, Subject } from 'rxjs';
 import { catchError, debounceTime, distinctUntilChanged, map, startWith, switchMap, takeUntil, tap } from 'rxjs/operators';
+import { AuthService } from 'src/app/services/auth.service';
 
 @Component({
   selector: 'app-task-list',
@@ -24,7 +25,7 @@ export class TaskListComponent implements OnInit, OnDestroy {
   statusLabels = STATUS_LABELS;
   private destroy$ = new Subject<void>();
 
-  constructor(private taskService: TaskService) {}
+  constructor(private taskService: TaskService, private auth: AuthService) {}
 
   ngOnInit(): void {
     this.searchControl.valueChanges.pipe(
@@ -128,6 +129,10 @@ export class TaskListComponent implements OnInit, OnDestroy {
     });
   }
 
+
+get canDelete(): boolean {
+  return this.auth.hasRole(['admin']);
+}
   trackById(index: number, task: Task): number {
     return task.id;
   }
