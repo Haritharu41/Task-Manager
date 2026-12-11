@@ -18,7 +18,7 @@
     <button
       type="button"
       class="clear-filter"
-      *ngIf="searchControl.value || statusControl.value !== 'ALL'"
+      [disabled]="!searchControl.value && statusControl.value === 'ALL'"
       (click)="clearFilters()">
       Clear
     </button>
