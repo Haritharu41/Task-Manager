@@ -18,6 +18,7 @@ export class AuthService {
   ];
   private readonly KEY = 'isLoggedIn';
   private readonly USER_KEY = 'currentUser';
+  private readonly TASK_OWNERS_KEY = 'taskOwners';
 
   login(email: string, password: string): boolean {
     const found = this.USERS.find(
@@ -50,7 +51,33 @@ export class AuthService {
   }
 
   hasRole(roles: Role[]): boolean {
-  const user = this.getUser();
-  return !!user && roles.includes(user.role);
-}
+    const user = this.getUser();
+    return !!user && roles.includes(user.role);
+  }
+
+  setTaskOwner(taskId: number, email: string): void {
+    const owners = this.getTaskOwners();
+    owners[String(taskId)] = email.trim().toLowerCase();
+    localStorage.setItem(this.TASK_OWNERS_KEY, JSON.stringify(owners));
+  }
+
+  getTaskOwner(taskId: number): string | null {
+    return this.getTaskOwners()[String(taskId)] ?? null;
+  }
+
+  canViewTask(task: { id: number }): boolean {
+    const user = this.getUser();
+    if (!user) return false;
+    if (user.role === 'admin') return true;
+
+    return this.getTaskOwner(task.id) === user.email;
+  }
+
+  private getTaskOwners(): Record<string, string> {
+    try {
+      return JSON.parse(localStorage.getItem(this.TASK_OWNERS_KEY) ?? '{}');
+    } catch {
+      return {};
+    }
+  }
 }

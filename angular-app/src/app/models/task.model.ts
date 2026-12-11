@@ -22,6 +22,7 @@ export interface Task {
   description: string;
   status: TaskStatus;
   assignee: string;
+  createdBy?: string;
   subtasks: Subtask[];
 }
 

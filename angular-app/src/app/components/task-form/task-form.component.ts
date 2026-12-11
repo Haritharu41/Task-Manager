@@ -10,6 +10,7 @@ import {
   TaskPayload,
 } from '../../models/task.model';
 import { TaskService } from '../../services/task.service';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-task-form',
@@ -33,7 +34,8 @@ export class TaskFormComponent implements OnInit {
     private fb: FormBuilder,
     private route: ActivatedRoute,
     private router: Router,
-    private taskService: TaskService
+    private taskService: TaskService,
+    private auth: AuthService
   ) {
     // The limits match the database columns and the Java validation.
     // Validators.pattern(/\S/) means: at least one character that is not a space.
@@ -106,6 +108,11 @@ export class TaskFormComponent implements OnInit {
 
     this.taskService.getTask(id).subscribe({
       next: (task) => {
+        if (!this.auth.canViewTask(task)) {
+          this.router.navigate(['/unauthorized'], { replaceUrl: true });
+          return;
+        }
+
         // patchValue fills the simple fields
         this.form.patchValue({
           title: task.title,
@@ -150,7 +157,15 @@ export class TaskFormComponent implements OnInit {
         : this.taskService.updateTask(this.taskId, payload);
 
     request$.subscribe({
-      next: () => this.router.navigate(['/tasks']), // back to the list
+      next: (task) => {
+        if (this.taskId === null) {
+          const user = this.auth.getUser();
+          if (user) {
+            this.auth.setTaskOwner(task.id, user.email);
+          }
+        }
+        this.router.navigate(['/tasks']); // back to the list
+      },
       error: (err: HttpErrorResponse) => {
         this.errorMessage = this.getErrorMessage(err);
         this.saving = false;
